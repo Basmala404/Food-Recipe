@@ -1,0 +1,8 @@
+<div class="card">
+  <img class="card-image" src="{{ meal?.strMealThumb }}" alt="{{ meal?.strMeal }}" [title]="meal?.strMeal">
+  <div class="card-body">
+    <span class="card-category">{{ meal?.strCategory }}</span>
+    <h3 class="card-title">{{ meal?.strMeal }}</h3>
+    <a [routerLink]="['/meal', meal?.idMeal]" class="card-button">View Recipe</a>
+  </div>
+</div>

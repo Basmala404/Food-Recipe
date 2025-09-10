@@ -1,0 +1,34 @@
+<div class="container">
+  <div *ngIf="loading" class="text-center py-5">Loading…</div>
+
+  <div *ngIf="!loading && mealData" class="details-card">
+    <div class="media">
+      <img src="{{ mealData.strMealThumb }}" alt="{{ mealData.strMeal }}">
+    </div>
+    <div class="info">
+      <h2 class="title">{{ mealData.strMeal }}</h2>
+      <div class="meta">
+        <span class="badge">{{ mealData.strCategory }}</span>
+        <span class="dot">•</span>
+        <span class="muted">{{ mealData.strArea }}</span>
+      </div>
+
+      <h4>Ingredients</h4>
+      <ul class="ingredients">
+        <li *ngFor="let item of ingredients()">
+         {{ item }}
+        </li>
+      </ul>
+
+      <h4>Instructions</h4>
+      <p class="instructions">{{ mealData.strInstructions }}</p>
+
+      <div class="actions" *ngIf="mealData.strYoutube">
+        <button (click)="addToFavourites(mealData)">Add to Favourites</button>
+        <a class="btn" [href]="mealData.strYoutube" target="_blank" rel="noopener">
+          Watch on YouTube
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

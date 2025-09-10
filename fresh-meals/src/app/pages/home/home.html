@@ -1,0 +1,17 @@
+<section class="hero mb-4">
+  <h2 class="page-title">Fresh-Meals</h2>
+  <p class="page-sub"><strong>Discover tasty recipes from The Meal's Menu.</strong></p>
+</section>
+
+<div *ngIf="loading" class="text-center py-5">Loading…</div>
+
+<div *ngIf="!loading && meals?.length" class="recipe-grid">
+  <app-recipe-card
+    *ngFor="let meal of meals | slice:0:12"
+    [meal]="meal">
+  </app-recipe-card>
+</div>
+
+<div *ngIf="!loading && !meals?.length" class="text-center py-5">
+  No meals found.
+</div>

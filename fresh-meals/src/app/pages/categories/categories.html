@@ -1,0 +1,15 @@
+<div class="container">
+  <h2 class="mb-3">Categories</h2>
+  <div *ngIf="loadingCats" class="py-4">Loading categories…</div>
+
+  <div class="cat-grid" *ngIf="!loadingCats">
+    <button class="cat-chip" *ngFor="let c of categories" (click)="showCategory(c.strCategory)">
+      {{ c.strCategory }}
+    </button>
+  </div>
+
+  <h3 class="mt-4" *ngIf="meals.length">Meals</h3>
+  <div class="recipe-grid" *ngIf="meals.length">
+    <app-recipe-card *ngFor="let m of meals" [meal]="m"></app-recipe-card>
+  </div>
+</div>
